@@ -54,14 +54,23 @@ public class GamePanel extends JPanel {
             for (int y = 0; y < MAP_HEIGHT; y++) {
                 int tileType = tileMap.getTile(x, y);
                 switch (tileType) {
-                    case 0: // трава
+                    case TileMap.GRASS:
                         g2d.setColor(Color.GREEN);
                         break;
-                    case 1: // вода
+                    case TileMap.WATER:
                         g2d.setColor(Color.BLUE);
                         break;
-                    case 2: // дорога
+                    case TileMap.ROAD:
                         g2d.setColor(Color.DARK_GRAY);
+                        break;
+                    case TileMap.SAWMILL:
+                        g2d.setColor(Color.ORANGE);
+                        break;
+                    case TileMap.FACTORY:
+                        g2d.setColor(Color.MAGENTA);
+                        break;
+                    case TileMap.CITY:
+                        g2d.setColor(Color.YELLOW);
                         break;
                     default:
                         g2d.setColor(Color.WHITE);
@@ -79,6 +88,29 @@ public class GamePanel extends JPanel {
         for (int y = 0; y <= MAP_HEIGHT * GRID_SIZE; y += GRID_SIZE) {
             g2d.drawLine(0, y, MAP_WIDTH * GRID_SIZE, y);
         }
+
+        // Отрисовка зданий
+        g2d.setColor(Color.BLACK);
+        g2d.setFont(new Font("Arial", Font.BOLD, 20));
+        for (int x = 0; x < MAP_WIDTH; x++) {
+            for (int y = 0; y < MAP_HEIGHT; y++) {
+                int tileType = tileMap.getTile(x, y);
+                switch (tileType) {
+                    case TileMap.SAWMILL:
+                        g2d.drawString("L", x * GRID_SIZE + 10, y * GRID_SIZE + 20);
+                        break;
+                    case TileMap.FACTORY:
+                        g2d.drawString("Z", x * GRID_SIZE + 10, y * GRID_SIZE + 20);
+                        break;
+                    case TileMap.CITY:
+                        g2d.drawString("C", x * GRID_SIZE + 10, y * GRID_SIZE + 20);
+                        break;
+                }
+            }
+        }
+
+        // Отрисовка баланса
+        g2d.drawString("Баланс: " + tileMap.getMoney() + " $", 10, 30);
     }
 
     /**
